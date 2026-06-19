@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Flexbox</title>
+  <style>
+    body { font-family: sans-serif; max-width: 500px; margin: 20px auto; padding: 0 10px; }
+    h2 { font-size: 0.95rem; margin: 20px 0 5px; }
+    p { font-size: 0.85rem; color: #555; margin: 0 0 8px; }
+
+    .padre {
+      border: 2px dashed #999;
+      padding: 10px;
+      margin-bottom: 15px;
+      background: #f5f5f5;
+    }
+    .hijo {
+      background: #4a90d9;
+      color: white;
+      padding: 8px 12px;
+      margin: 3px;
+    }
+
+    /* Padre-Hijo */
+    .flex { display: flex; }
+
+    /* Ejes: row y column */
+    .row { display: flex; flex-direction: row; }
+    .column { display: flex; flex-direction: column; }
+
+    /* Alineación */
+    .jc { display: flex; justify-content: space-between; }
+    .ai { display: flex; align-items: center; height: 70px; }
+    .menu {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #333;
+      padding: 10px;
+    }
+    .menu a { color: white; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <h2>1. Padre-Hijo — display: flex</h2>
+  <p>Al declararlo en el padre, los hijos pasan a fila flexible.</p>
+  <div class="padre flex">
+    <div class="hijo">Hijo 1</div>
+    <div class="hijo">Hijo 2</div>
+    <div class="hijo">Hijo 3</div>
+  </div>
+
+  <h2>2. Ejes — flex-direction</h2>
+  <p><strong>row</strong> → eje principal horizontal · <strong>column</strong> → eje principal vertical</p>
+  <div class="padre row">
+    <div class="hijo">row</div>
+    <div class="hijo">→</div>
+    <div class="hijo">→</div>
+  </div>
+  <div class="padre column">
+    <div class="hijo">column</div>
+    <div class="hijo">↓</div>
+    <div class="hijo">↓</div>
+  </div>
+
+  <h2>3. Alineación — justify-content y align-items</h2>
+  <p><strong>justify-content</strong> = eje principal · <strong>align-items</strong> = eje cruzado</p>
+  <div class="padre jc">
+    <div class="hijo">izq</div>
+    <div class="hijo">der</div>
+  </div>
+  <div class="padre ai">
+    <div class="hijo">centrado en altura</div>
+  </div>
+
+  <h2>4. Todo junto — menú</h2>
+  <nav class="padre menu">
+    <a href="#">Inicio</a>
+    <a href="#">Blog</a>
+    <a href="#">Contacto</a>
+  </nav>
+
+</body>
+</html>
